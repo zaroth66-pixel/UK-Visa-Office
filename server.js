@@ -14,14 +14,14 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// ─── Health check — respond immediately, before DB is ready ──────────────────
+app.get('/health', (req, res) => res.json({ status: 'ok', ts: new Date() }));
+
 // ─── API Routes ───────────────────────────────────────────────────────────────
 app.use('/api/applications', require('./routes/applications'));
 app.use('/api/admin',        require('./routes/admin'));
 
-// ─── Health check (Railway uses this) ────────────────────────────────────────
-app.get('/health', (req, res) => res.json({ status: 'ok', ts: new Date() }));
-
-// ─── Status check page (/check) ──────────────────────────────────────────────
+// ─── Status check page ───────────────────────────────────────────────────────
 app.get('/check', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'check.html'));
 });
@@ -31,25 +31,23 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ─── Global error handler ─────────────────────────────────────────────────────
+// ─── Global error handler ────────────────────────────────────────────────────
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
   res.status(500).json({ error: 'Internal server error' });
 });
 
-// ─── Start ────────────────────────────────────────────────────────────────────
-const start = async () => {
-  try {
-    await db.bootstrap();
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 UK Visa Portal running on port ${PORT}`);
-      console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`);
-      console.log(`   Status check: /check`);
-    });
-  } catch (err) {
-    console.error('Failed to start server:', err);
-    process.exit(1);
-  }
-};
+// ─── Start server FIRST, then connect DB ─────────────────────────────────────
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 UK Visa Portal running on port ${PORT}`);
+  console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`);
+  console.log(`   Status check : /check`);
+});
 
-start();
+// Connect DB after server is already listening
+db.bootstrap()
+  .then(() => console.log('✅ Database connected and schema ready'))
+  .catch(err => {
+    console.error('❌ Database connection failed:', err.message);
+    console.error('   Check DATABASE_URL in Railway Variables');
+  });

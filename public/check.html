@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B1829">
+<title>UK Visa Portal — Check Application Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F2EEE6;color:#0B1829;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font-family:inherit;border:none}
+input{font-family:inherit}
+:root{
+  --ink:#0B1829;--ink2:#1A2E44;
+  --gold:#B68A2C;--gold2:#D4A83C;--gold3:#EEC96A;
+  --gold-pale:#F8F0DC;--cream:#F2EEE6;--white:#fff;
+  --muted:#5A6B7C;--border:rgba(182,138,44,.2);--borderg:rgba(0,0,0,.07);
+  --green:#166644;--greenbg:#E8F5EE;
+  --red:#882020;--redbg:#FBEAEA;
+  --wa:#25D366;
+  --r:12px;--rsm:8px;
+  --s1:0 2px 12px rgba(11,24,41,.07);
+  --s2:0 6px 28px rgba(11,24,41,.11);
+  --s3:0 16px 56px rgba(11,24,41,.15);
+  --s4:0 24px 80px rgba(11,24,41,.2);
+}
+
+/* ── HEADER ── */
+header{
+  background:var(--ink);height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border-bottom:1px solid rgba(182,138,44,.2);
+  position:sticky;top:0;z-index:50;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.seal{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--ink);font-family:'Playfair Display',serif;flex-shrink:0}
+.logo-name{font-size:14px;font-weight:700;color:#fff}
+.logo-name span{color:var(--gold3)}
+.back-btn{font-size:12px;color:rgba(255,255,255,.5);font-weight:600;background:transparent;padding:7px 12px;border-radius:6px;transition:color .2s}
+.back-btn:hover{color:var(--gold3)}
+
+/* ── HERO ── */
+.hero{background:var(--ink);padding:48px 20px 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 100%,rgba(182,138,44,.1),transparent 68%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:100px;padding:5px 14px;margin-bottom:22px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,7vw,48px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-.5px}
+.hero h1 em{color:var(--gold3);font-style:italic}
+.hero p{font-size:14px;color:rgba(255,255,255,.45);max-width:360px;margin:0 auto;line-height:1.7;font-weight:300}
+
+/* ── SEARCH CARD ── */
+.search-wrap{max-width:520px;margin:-32px auto 0;padding:0 16px;position:relative;z-index:10}
+.search-card{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s3);padding:28px 24px}
+.search-card h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.search-card p{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.input-row{display:flex;gap:10px}
+.ref-input{
+  flex:1;font-size:15px;color:var(--ink);
+  background:#FAFAF8;border:1.5px solid var(--borderg);
+  border-radius:var(--rsm);padding:13px 14px;
+  outline:none;transition:border-color .2s,background .2s;
+  text-transform:uppercase;letter-spacing:1px;
+  -webkit-appearance:none;
+}
+.ref-input:focus{border-color:var(--gold);background:#fff}
+.ref-input::placeholder{text-transform:none;letter-spacing:0;color:#9AA6B0}
+.search-btn{
+  background:var(--ink);color:#fff;
+  border-radius:var(--rsm);padding:13px 22px;
+  font-size:14px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+  transition:opacity .2s;white-space:nowrap;flex-shrink:0;
+}
+.search-btn:hover{opacity:.87}
+.search-btn:disabled{opacity:.5;pointer-events:none}
+
+/* ── RESULT ── */
+.result-wrap{max-width:520px;margin:24px auto 0;padding:0 16px 60px}
+
+/* PENDING */
+.result-pending{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--borderg);box-shadow:var(--s2);
+  overflow:hidden;
+}
+.rp-banner{
+  background:linear-gradient(135deg,#3B4F6B,var(--ink2));
+  padding:28px 24px;text-align:center;
+}
+.rp-icon{font-size:44px;margin-bottom:12px;display:block}
+.rp-banner h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.rp-banner p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.5}
+.rp-body{padding:20px 24px}
+.rp-ref{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--cream);border-radius:var(--rsm);padding:12px 16px;margin-bottom:16px}
+.rp-ref-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.rp-ref-val{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:1px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.info-item label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.info-item span{font-size:13px;font-weight:600;color:var(--ink)}
+.timeline{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.tl-item{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:var(--rsm);padding:10px 13px}
+.tl-ico{font-size:16px;flex-shrink:0;margin-top:1px}
+.tl-text strong{font-size:12px;font-weight:700;color:var(--ink);display:block;margin-bottom:1px}
+.tl-text span{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* APPROVED */
+.result-approved{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid rgba(22,102,68,.2);box-shadow:var(--s3);
+  overflow:hidden;
+}
+.ra-banner{
+  background:linear-gradient(140deg,#0E4C30,var(--green));
+  padding:32px 24px 28px;text-align:center;position:relative;overflow:hidden;
+}
+.ra-banner::before{content:'';position:absolute;top:-40px;left:-40px;width:180px;height:180px;border:1.5px solid rgba(255,255,255,.08);border-radius:50%}
+.ra-banner::after{content:'';position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;border:1.5px solid rgba(255,255,255,.08);border-radius:50%}
+.ra-icon{font-size:52px;margin-bottom:14px;display:block;position:relative;z-index:1}
+.ra-banner h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:8px;position:relative;z-index:1}
+.ra-banner p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5;position:relative;z-index:1}
+.approved-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:100px;padding:5px 16px;margin-bottom:14px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;position:relative;z-index:1}
+.ra-body{padding:22px 24px}
+.ra-photo-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ra-photo{width:72px;height:90px;object-fit:cover;border-radius:4px;border:3px solid var(--green);flex-shrink:0;display:block}
+.ra-photo-ph{width:72px;height:90px;background:var(--cream);border:3px solid var(--green);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ra-name-block h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ra-name-block p{font-size:12px;color:var(--muted);line-height:1.5}
+.cert-preview{background:var(--greenbg);border:1.5px solid rgba(22,102,68,.25);border-radius:var(--rsm);padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.cert-preview-ico{font-size:24px;flex-shrink:0}
+.cert-preview-text strong{font-size:13px;font-weight:700;color:var(--green);display:block;margin-bottom:2px}
+.cert-preview-text span{font-size:11px;color:var(--muted)}
+.btn-cert{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);
+  border-radius:var(--rsm);padding:14px;font-size:14px;font-weight:700;
+  transition:opacity .2s;margin-bottom:10px;
+}
+.btn-cert:hover{opacity:.88}
+.btn-wa{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:var(--wa);color:#fff;
+  border-radius:var(--rsm);padding:13px;font-size:14px;font-weight:700;
+  transition:opacity .2s;
+}
+.btn-wa:hover{opacity:.88}
+
+/* REJECTED */
+.result-rejected{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid rgba(136,32,32,.2);box-shadow:var(--s3);
+  overflow:hidden;
+}
+.rr-banner{
+  background:linear-gradient(140deg,#5A1010,var(--red));
+  padding:32px 24px 28px;text-align:center;position:relative;overflow:hidden;
+}
+.rr-banner::before{content:'';position:absolute;top:-40px;left:-40px;width:180px;height:180px;border:1.5px solid rgba(255,255,255,.08);border-radius:50%}
+.rr-icon{font-size:52px;margin-bottom:14px;display:block;position:relative;z-index:1}
+.rr-banner h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:8px;position:relative;z-index:1}
+.rr-banner p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5;position:relative;z-index:1}
+.rejected-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:100px;padding:5px 16px;margin-bottom:14px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;position:relative;z-index:1}
+.rr-body{padding:22px 24px}
+.reason-box{background:var(--redbg);border:1px solid rgba(136,32,32,.18);border-radius:var(--rsm);padding:14px 16px;margin-bottom:14px}
+.reason-box strong{font-size:12px;font-weight:700;color:var(--red);display:block;margin-bottom:4px}
+.reason-box p{font-size:12px;color:#6A1010;line-height:1.6}
+.reapply-box{background:var(--cream);border-radius:var(--rsm);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.reapply-ico{font-size:20px;flex-shrink:0}
+.reapply-text strong{font-size:12px;font-weight:700;color:var(--ink);display:block;margin-bottom:2px}
+.reapply-text span{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* NOT FOUND */
+.result-notfound{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s2);padding:36px 24px;text-align:center}
+.result-notfound .ico{font-size:44px;margin-bottom:14px;opacity:.5}
+.result-notfound h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.result-notfound p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* CERTIFICATE MODAL */
+.certmodal{display:none;position:fixed;inset:0;z-index:90;background:rgba(11,24,41,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 0}
+.certmodal.on{display:flex}
+.certmodal-inner{width:100%;max-width:780px;margin:auto;padding:0 14px}
+.cert-actions{display:flex;gap:10px;margin-bottom:14px}
+.btn-print{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:12px;font-size:14px;font-weight:700;transition:opacity .2s}
+.btn-print:hover{opacity:.87}
+.btn-close-cert{background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:600;transition:opacity .2s}
+.btn-close-cert:hover{opacity:.8}
+
+/* THE CERTIFICATE */
+.cert{background:#fff;border-radius:4px;box-shadow:0 24px 80px rgba(0,0,0,.3);overflow:hidden}
+.cert-banner{background:var(--ink);padding:36px 28px 24px;text-align:center;position:relative;overflow:hidden}
+.cert-banner::before{content:'';position:absolute;top:-60px;left:-60px;width:220px;height:220px;border:1.5px solid rgba(182,138,44,.12);border-radius:50%}
+.cert-banner::after{content:'';position:absolute;bottom:-70px;right:-70px;width:260px;height:260px;border:1.5px solid rgba(182,138,44,.12);border-radius:50%}
+.cert-crown{font-size:42px;margin-bottom:10px;display:block;position:relative;z-index:1}
+.cert-auth{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold3);margin-bottom:7px;position:relative;z-index:1}
+.cert-title{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,28px);font-weight:800;color:#fff;position:relative;z-index:1}
+.cert-sub{font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,.4);margin-top:5px;font-style:italic;position:relative;z-index:1}
+.cert-deco{display:flex;align-items:center;gap:10px;padding:14px 28px 0}
+.cert-deco::before,.cert-deco::after{content:'';flex:1;height:1px;background:var(--border)}
+.cert-diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.cert-body{padding:22px 28px 26px}
+.cert-photo-row{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.cert-photo img{width:84px;height:106px;object-fit:cover;border-radius:3px;border:3px solid var(--ink);display:block}
+.cert-photo-ph{width:84px;height:106px;background:var(--cream);border:3px solid var(--ink);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:var(--muted);text-align:center;gap:4px}
+.cert-photo-ph span{font-size:22px}
+.cert-stmt p{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:2px}
+.cert-aname{font-family:'Playfair Display',serif;font-size:clamp(17px,4vw,22px);font-weight:700;color:var(--ink);display:block;margin:4px 0 8px;line-height:1.2}
+.cert-app-badge{display:inline-flex;align-items:center;gap:6px;background:var(--greenbg);border:1.5px solid var(--green);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+.cert-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--cream);border-radius:8px;padding:16px;border:1px solid rgba(0,0,0,.04);margin-bottom:18px}
+.cert-field label{font-size:7px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+.cert-field span{font-size:13px;font-weight:700;color:var(--ink)}
+.cert-footer-row{display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.cert-stamp{display:flex;align-items:center;gap:10px;border:2.5px solid var(--green);border-radius:4px;padding:9px 16px}
+.cert-stamp-word{font-size:17px;font-weight:900;letter-spacing:5px;color:var(--green);text-transform:uppercase}
+.cert-qr{width:50px;height:50px;background:var(--ink);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;font-weight:800;letter-spacing:1px;color:var(--gold3);margin-left:auto;margin-bottom:4px}
+.cert-ref-num{font-size:9px;color:var(--muted);font-family:'Courier New',monospace;text-align:right}
+.cert-bar{background:var(--ink);padding:12px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.cert-bar p{font-size:10px;color:rgba(255,255,255,.3)}
+.cert-bar strong{color:var(--gold3)}
+
+/* SPINNER */
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .65s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.spin.dark{border:2.5px solid rgba(11,24,41,.15);border-top-color:var(--ink)}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:16px;background:var(--ink);color:#fff;padding:11px 15px;border-radius:8px;font-size:13px;font-weight:500;border-left:3px solid var(--gold);box-shadow:0 10px 40px rgba(11,24,41,.2);z-index:80;transform:translateY(16px);opacity:0;transition:all .28s;max-width:270px;pointer-events:none}
+#toast.on{transform:translateY(0);opacity:1}
+#toast.err{border-left-color:#C0392B}
+
+@media print{
+  header,#toast,.cert-actions,.certmodal>*:not(.certmodal-inner){display:none!important}
+  .certmodal{position:static;background:none;padding:0;display:block}
+  .certmodal-inner{padding:0;max-width:100%}
+  .cert{box-shadow:none;border:none}
+  body{background:#fff}
+  @page{margin:0}
+}
+@media(max-width:380px){
+  .input-row{flex-direction:column}
+  .cert-info-grid{grid-template-columns:1fr}
+  .cert-body{padding:18px 16px}
+  .cert-banner{padding:28px 16px 20px}
+  .cert-bar{padding:12px 16px}
+  .cert-footer-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">
+    <div class="seal">🇬🇧</div>
+    <div class="logo-name">UK Visa <span>Portal</span></div>
+  </a>
+  <button class="back-btn" onclick="window.location='/'">← Back to Portal</button>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">Application Status Check</div>
+  <h1>Check Your<br><em>Application</em></h1>
+  <p>Enter your reference number to see the current status of your UK visa application.</p>
+</div>
+
+<div class="search-wrap">
+  <div class="search-card">
+    <h2>Enter Reference Number</h2>
+    <p>Your reference number was shown after submitting your application (e.g. <strong>UKVI-ABC12-XY34</strong>)</p>
+    <div class="input-row">
+      <input
+        class="ref-input"
+        type="text"
+        id="ref-input"
+        placeholder="UKVI-XXXXX-XXXX"
+        maxlength="20"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        onkeydown="if(event.key==='Enter')checkStatus()"
+      >
+      <button class="search-btn" id="search-btn" onclick="checkStatus()">
+        <span id="btn-label">Check →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="result-wrap" id="result-wrap"></div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="certmodal" id="cert-modal" onclick="if(event.target===this)closeCert()">
+  <div class="certmodal-inner">
+    <div class="cert-actions">
+      <button class="btn-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="btn-close-cert" onclick="closeCert()">✕ Close</button>
+    </div>
+    <div class="cert" id="cert-doc"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let currentApp = null;
+
+/* ── AUTO-FILL FROM URL ──────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref') || params.get('id') || params.get('reference');
+  if (ref) {
+    document.getElementById('ref-input').value = ref.toUpperCase();
+    checkStatus();
+  }
+});
+
+/* ── CHECK STATUS ────────────────────────────────── */
+async function checkStatus() {
+  const ref = document.getElementById('ref-input').value.trim().toUpperCase();
+  if (!ref) { toast('Enter your reference number', true); return; }
+
+  const btn   = document.getElementById('search-btn');
+  const label = document.getElementById('btn-label');
+  btn.disabled = true;
+  label.innerHTML = '<div class="spin"></div>';
+
+  try {
+    const res  = await fetch('/api/applications/status/' + encodeURIComponent(ref));
+    const data = await res.json();
+
+    if (!res.ok) {
+      showNotFound(data.error || 'No application found.');
+      return;
+    }
+
+    currentApp = data;
+    if (data.status === 'approved')  showApproved(data);
+    else if (data.status === 'rejected') showRejected(data);
+    else showPending(data);
+
+  } catch (err) {
+    toast('Connection error — please try again', true);
+  } finally {
+    btn.disabled = false;
+    label.textContent = 'Check →';
+  }
+}
+
+/* ── RENDER HELPERS ──────────────────────────────── */
+function fmtDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+}
+
+function nameOf(a) {
+  return a.full_name || (a.first_name + ' ' + (a.last_name || '')).trim();
+}
+
+function infoGrid(a) {
+  return `
+    <div class="info-grid">
+      <div class="info-item"><label>Full Name</label><span>${nameOf(a)}</span></div>
+      <div class="info-item"><label>Visa Type</label><span>${a.visa_type || '—'}</span></div>
+      <div class="info-item"><label>Nationality</label><span>${a.nationality || '—'}</span></div>
+      <div class="info-item"><label>Submitted</label><span>${fmtDate(a.submitted_at)}</span></div>
+      <div class="info-item"><label>Arrival Date</label><span>${a.arrival_date || '—'}</span></div>
+      <div class="info-item"><label>Departure Date</label><span>${a.departure_date || '—'}</span></div>
+    </div>`;
+}
+
+/* PENDING */
+function showPending(a) {
+  document.getElementById('result-wrap').innerHTML = `
+    <div class="result-pending">
+      <div class="rp-banner">
+        <span class="rp-icon">⏳</span>
+        <h2>Under Review</h2>
+        <p>Your application is being reviewed by our immigration team.</p>
+      </div>
+      <div class="rp-body">
+        <div class="rp-ref">
+          <span class="rp-ref-label">Reference</span>
+          <span class="rp-ref-val">${a.id}</span>
+        </div>
+        ${infoGrid(a)}
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-ico">✅</div>
+            <div class="tl-text"><strong>Application Received</strong><span>Submitted on ${fmtDate(a.submitted_at)}</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-ico">📋</div>
+            <div class="tl-text"><strong>Under Review</strong><span>Our team is reviewing your documents</span></div>
+          </div>
+          <div class="tl-item" style="opacity:.45">
+            <div class="tl-ico">📱</div>
+            <div class="tl-text"><strong>Decision via WhatsApp</strong><span>You will be contacted within 15 business days</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  scrollToResult();
+}
+
+/* APPROVED */
+function showApproved(a) {
+  const name   = nameOf(a);
+  const photo  = a.photo_data
+    ? `<img class="ra-photo" src="${a.photo_data}" alt="${name}">`
+    : `<div class="ra-photo-ph">🧑</div>`;
+
+  document.getElementById('result-wrap').innerHTML = `
+    <div class="result-approved">
+      <div class="ra-banner">
+        <span class="approved-badge">✓ Approved</span>
+        <span class="ra-icon">🎉</span>
+        <h2>Visa Approved!</h2>
+        <p>Congratulations — your UK visa application has been approved.</p>
+      </div>
+      <div class="ra-body">
+        <div class="rp-ref">
+          <span class="rp-ref-label">Reference</span>
+          <span class="rp-ref-val">${a.id}</span>
+        </div>
+        <div class="ra-photo-row">
+          ${photo}
+          <div class="ra-name-block">
+            <h3>${name}</h3>
+            <p>${a.visa_type || ''}<br>${a.nationality || ''}<br>Decision: <strong style="color:var(--green)">${fmtDate(a.decided_at)}</strong></p>
+          </div>
+        </div>
+        ${infoGrid(a)}
+        <div class="cert-preview">
+          <div class="cert-preview-ico">📄</div>
+          <div class="cert-preview-text">
+            <strong>Official Approval Certificate Ready</strong>
+            <span>Download and print your official visa approval document</span>
+          </div>
+        </div>
+        <button class="btn-cert" onclick="showCert()">📄 View & Print Certificate</button>
+        <button class="btn-wa" onclick="openWa()">💬 Share via WhatsApp</button>
+      </div>
+    </div>`;
+  scrollToResult();
+}
+
+/* REJECTED */
+function showRejected(a) {
+  document.getElementById('result-wrap').innerHTML = `
+    <div class="result-rejected">
+      <div class="rr-banner">
+        <span class="rejected-badge">✕ Not Approved</span>
+        <span class="rr-icon">📋</span>
+        <h2>Application Unsuccessful</h2>
+        <p>We regret that your visa application was not approved at this time.</p>
+      </div>
+      <div class="rr-body">
+        <div class="rp-ref">
+          <span class="rp-ref-label">Reference</span>
+          <span class="rp-ref-val">${a.id}</span>
+        </div>
+        ${infoGrid(a)}
+        <div class="reason-box">
+          <strong>Decision Reason</strong>
+          <p>Your application did not meet the required criteria under the UK Immigration Rules at the time of assessment.</p>
+        </div>
+        <div class="reapply-box">
+          <div class="reapply-ico">🔄</div>
+          <div class="reapply-text">
+            <strong>You may reapply after 30 days</strong>
+            <span>Ensure all supporting documents are complete and accurate before reapplying. Contact our support team for guidance.</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  scrollToResult();
+}
+
+/* NOT FOUND */
+function showNotFound(msg) {
+  document.getElementById('result-wrap').innerHTML = `
+    <div class="result-notfound">
+      <div class="ico">🔍</div>
+      <h3>Application Not Found</h3>
+      <p>${msg || 'No application found with that reference number.'}<br><br>Please double-check your reference number — it was shown after you submitted your application (e.g. <strong>UKVI-ABC12-XY34</strong>).</p>
+    </div>`;
+  scrollToResult();
+}
+
+/* ── CERTIFICATE ──────────────────────────────────── */
+function showCert() {
+  if (!currentApp) return;
+  const a      = currentApp;
+  const name   = nameOf(a);
+  const issued = fmtDate(a.decided_at);
+  const photoEl = a.photo_data
+    ? `<img src="${a.photo_data}" alt="${name}">`
+    : `<div class="cert-photo-ph"><span>🧑</span>No photo</div>`;
+
+  document.getElementById('cert-doc').innerHTML = `
+    <div class="cert-banner">
+      <span class="cert-crown">👑</span>
+      <div class="cert-auth">United Kingdom · His Majesty's Government · Home Office</div>
+      <div class="cert-title">Official Visa Approval Certificate</div>
+      <div class="cert-sub">Issued under the authority of the UK Immigration Act</div>
+    </div>
+    <div class="cert-deco"><div class="cert-diamond"></div></div>
+    <div class="cert-body">
+      <div class="cert-photo-row">
+        <div class="cert-photo">${photoEl}</div>
+        <div class="cert-stmt">
+          <p>This document certifies that the visa application submitted by</p>
+          <span class="cert-aname">${name}</span>
+          <p>has been duly reviewed and formally</p>
+          <span class="cert-app-badge">✓ &nbsp;Approved</span>
+          <p style="margin-top:10px;font-size:13px;font-style:normal;color:var(--muted)">Issued on <strong style="color:var(--ink)">${issued}</strong></p>
+        </div>
+      </div>
+      <div class="cert-info-grid">
+        <div class="cert-field"><label>Full Legal Name</label><span>${name}</span></div>
+        <div class="cert-field"><label>Nationality</label><span>${a.nationality || 'N/A'}</span></div>
+        <div class="cert-field"><label>Visa Type</label><span>${a.visa_type || 'N/A'}</span></div>
+        <div class="cert-field"><label>Arrival Date</label><span>${a.arrival_date || 'N/A'}</span></div>
+        <div class="cert-field"><label>Departure Date</label><span>${a.departure_date || 'N/A'}</span></div>
+        <div class="cert-field"><label>Approval Date</label><span>${issued}</span></div>
+      </div>
+      <div class="cert-footer-row">
+        <div class="cert-stamp"><span style="font-size:17px">✦</span><span class="cert-stamp-word">Approved</span></div>
+        <div>
+          <div class="cert-qr">UK<br>AUTH</div>
+          <div class="cert-ref-num">${a.id}</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-bar">
+      <p>Issued: <strong>${issued}</strong> — UK Visa Portal</p>
+      <p>Ref: <strong style="font-family:monospace">${a.id}</strong></p>
+    </div>`;
+
+  document.getElementById('cert-modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCert() {
+  document.getElementById('cert-modal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function openWa() {
+  if (!currentApp) return;
+  const name = nameOf(currentApp);
+  const msg  = encodeURIComponent(
+    `🎉 *UK Visa Approved!* 🇬🇧\n\nName: ${name}\nVisa Type: ${currentApp.visa_type || 'N/A'}\nReference: ${currentApp.id}\n\nCheck your application status:\n${window.location.origin}/check?ref=${currentApp.id}`
+  );
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+/* ── UTILS ───────────────────────────────────────── */
+function scrollToResult() {
+  setTimeout(() => {
+    document.getElementById('result-wrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 100);
+}
+
+let toastTimer;
+function toast(msg, isErr = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', isErr);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 3400);
+}
+</script>
+</body>
+</html>

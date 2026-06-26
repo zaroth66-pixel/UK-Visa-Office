@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B1829">
+<title>UK Visa Portal — Official Application System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth;height:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F2EEE6;color:#0B1829;min-height:100dvh;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{cursor:pointer;font-family:inherit;border:none}
+input,select,textarea{font-family:inherit}
+img{display:block;max-width:100%}
+:root{
+  --ink:#0B1829;--ink2:#1A2E44;--ink3:#243850;
+  --gold:#B68A2C;--gold2:#D4A83C;--gold3:#EEC96A;
+  --gold-pale:#F8F0DC;--cream:#F2EEE6;--white:#FFFFFF;
+  --muted:#5A6B7C;--border:rgba(182,138,44,.18);--borderg:rgba(0,0,0,.07);
+  --green:#166644;--green2:#1D8054;--greenbg:#E8F5EE;
+  --red:#882020;--redbg:#FBEAEA;
+  --wa:#25D366;--wa2:#128C4A;
+  --r:10px;--rsm:6px;--rlg:16px;
+  --s1:0 1px 4px rgba(11,24,41,.06);
+  --s2:0 4px 18px rgba(11,24,41,.09);
+  --s3:0 10px 40px rgba(11,24,41,.13);
+  --s4:0 20px 64px rgba(11,24,41,.18);
+}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;z-index:60;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:58px;border-bottom:1px solid rgba(182,138,44,.22)}
+.hlogo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.hseal{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--ink);font-family:'Playfair Display',serif;flex-shrink:0}
+.hname{font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.hsub{font-size:10px;color:rgba(255,255,255,.35);font-weight:500}
+.hnav{display:flex;gap:2px}
+.hnb{background:transparent;color:rgba(255,255,255,.5);font-size:12px;font-weight:600;padding:7px 11px;border-radius:var(--rsm);letter-spacing:.3px;transition:all .2s}
+.hnb:hover{color:var(--gold3);background:rgba(255,255,255,.06)}
+.hnb.on{color:var(--gold3);background:rgba(182,138,44,.14)}
+
+/* ── PAGES ── */
+.pg{display:none}.pg.on{display:block}
+
+/* ── HOME ── */
+.hero{background:var(--ink);padding:56px 20px 72px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 100%,rgba(182,138,44,.1),transparent 68%);pointer-events:none}
+.hbadge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:100px;padding:5px 14px;margin-bottom:24px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3)}
+.hbadge::before{content:'👑';font-size:13px}
+.hh1{font-family:'Playfair Display',serif;font-size:clamp(34px,9vw,62px);font-weight:800;color:#fff;line-height:1.08;letter-spacing:-.5px;margin-bottom:18px}
+.hh1 em{color:var(--gold3);font-style:italic}
+.hp{font-size:15px;color:rgba(255,255,255,.45);max-width:380px;margin:0 auto 40px;line-height:1.75;font-weight:300}
+.hbtns{display:flex;flex-direction:column;gap:10px;max-width:280px;margin:0 auto}
+@media(min-width:480px){.hbtns{flex-direction:row;max-width:360px}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px 16px 32px;max-width:560px;margin:0 auto}
+.feat{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s1);padding:18px 14px;text-align:center}
+.feat-i{font-size:26px;margin-bottom:10px}
+.feat-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.feat-d{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ── PROGRESS ── */
+#progwrap{background:var(--white);border-bottom:1px solid var(--borderg);padding:12px 16px;position:sticky;top:58px;z-index:50}
+.prow{display:flex;align-items:center;max-width:600px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.prow::-webkit-scrollbar{display:none}
+.pstep{flex:1;min-width:48px;display:flex;flex-direction:column;align-items:center;position:relative}
+.pstep::before{content:'';position:absolute;top:13px;left:calc(-50% + 13px);right:calc(50% + 13px);height:2px;background:var(--borderg);z-index:0}
+.pstep:first-child::before{display:none}
+.pstep.done::before{background:var(--gold)}
+.pdot{width:26px;height:26px;border-radius:50%;background:var(--cream);border:2px solid #D1D9E0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);position:relative;z-index:1;transition:all .25s;flex-shrink:0}
+.pstep.cur .pdot{background:var(--ink);border-color:var(--ink);color:#fff}
+.pstep.done .pdot{background:var(--gold);border-color:var(--gold);color:var(--ink);font-size:12px}
+.plbl{font-size:10px;font-weight:600;margin-top:5px;color:#9AA6B0;white-space:nowrap}
+.pstep.cur .plbl{color:var(--ink)}
+.pstep.done .plbl{color:var(--gold)}
+
+/* ── FORM WRAP ── */
+.fwrap{padding:18px 14px 110px;max-width:600px;margin:0 auto}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s1);overflow:hidden;margin-bottom:12px}
+.chd{padding:16px 18px 14px;border-bottom:1px solid var(--borderg);display:flex;align-items:center;gap:12px}
+.cico{width:38px;height:38px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;font-size:17px}
+.chd h2{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.chd p{font-size:12px;color:var(--muted);line-height:1.4}
+.cbd{padding:18px}
+
+/* ── FIELDS ── */
+.slbl{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.slbl:first-child{margin-top:0}
+.fg{display:grid;gap:11px;margin-bottom:12px}
+.fg.c2{grid-template-columns:1fr 1fr}
+.fg.c3{grid-template-columns:1fr 1fr 1fr}
+.fg:last-child{margin-bottom:0}
+@media(max-width:400px){.fg.c2,.fg.c3{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.req{color:var(--gold);margin-left:2px}
+.f input,.f select,.f textarea{font-size:15px;color:var(--ink);background:#FAFAF8;border:1.5px solid rgba(0,0,0,.09);border-radius:var(--rsm);padding:11px 12px;transition:border-color .2s,background .2s;outline:none;width:100%;-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);background:#fff}
+.f textarea{resize:vertical;min-height:80px;line-height:1.5}
+.f.err input,.f.err select,.f.err textarea{border-color:#C0392B;background:#fff9f9}
+.ferr{font-size:11px;color:#C0392B;display:none}
+.f.err .ferr{display:block}
+
+/* ── WA INPUT ── */
+.wainput{background:linear-gradient(135deg,#E6FAF0,#D0F2E2);border:1.5px solid rgba(37,211,102,.3);border-radius:var(--r);padding:18px}
+.waititle{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.waico{width:36px;height:36px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.waititle h3{font-size:14px;font-weight:700;color:#0E5C2E}
+.wadesc{font-size:12px;color:#1A7040;line-height:1.5;margin-bottom:12px}
+.warow{display:flex;gap:8px}
+.wacc{background:#fff;border:1.5px solid rgba(37,211,102,.35);border-radius:var(--rsm);padding:10px 12px;font-size:14px;font-weight:700;color:#0E5C2E;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.warow input{flex:1;background:#fff;border:1.5px solid rgba(37,211,102,.35);border-radius:var(--rsm);padding:10px 12px;font-size:15px;color:var(--ink);outline:none;-webkit-appearance:none}
+.warow input:focus{border-color:var(--wa)}
+
+/* ── UPLOAD ── */
+.upbox{border:2px dashed rgba(182,138,44,.35);border-radius:var(--r);background:var(--gold-pale);padding:20px 14px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden}
+.upbox:hover{border-color:var(--gold);background:#F3E8C5}
+.upbox input[type="file"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.upico{font-size:30px;margin-bottom:7px;pointer-events:none}
+.upt{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px;pointer-events:none}
+.ups{font-size:11px;color:var(--muted);pointer-events:none}
+.upprev{margin-top:12px;position:relative;display:none}
+.upprev img{width:100%;max-height:180px;object-fit:cover;border-radius:var(--rsm);border:1px solid var(--borderg);display:block}
+.uprm{position:absolute;top:7px;right:7px;background:rgba(136,32,32,.9);color:#fff;border:none;border-radius:100px;width:24px;height:24px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.upfn{font-size:12px;color:var(--green);font-weight:600;margin-top:8px;display:none}
+
+/* ── CHECKLIST ── */
+.cklist{display:flex;flex-direction:column;gap:8px}
+.cki{display:flex;align-items:flex-start;gap:12px;padding:12px 13px;border-radius:var(--rsm);border:1.5px solid var(--borderg);background:#FAFAF8;cursor:pointer;transition:border-color .2s,background .2s;user-select:none;-webkit-user-select:none}
+.cki.on{border-color:var(--green);background:var(--greenbg)}
+.ckbox{width:21px;height:21px;border-radius:4px;flex-shrink:0;border:2px solid #C5D0DA;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;transition:all .2s;margin-top:2px}
+.cki.on .ckbox{background:var(--green);border-color:var(--green);color:#fff}
+.cklbl{font-size:13px;color:var(--ink);line-height:1.4}
+.cklbl strong{display:block;font-weight:600;margin-bottom:2px}
+.cklbl span{font-size:11px;color:var(--muted)}
+
+/* ── REVIEW ── */
+.rvblk{margin-bottom:16px}
+.rvt{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.rvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rvf label{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);display:block;margin-bottom:2px}
+.rvf span{font-size:13px;font-weight:600;color:var(--ink)}
+.rvimgs{display:flex;gap:10px;margin-top:10px}
+.rvib{flex:1;text-align:center}
+.rvib img{width:100%;height:90px;object-fit:cover;border-radius:var(--rsm);border:1px solid var(--borderg);display:block}
+.rvib p{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ── NOTICE ── */
+.notice{background:var(--gold-pale);border:1px solid rgba(182,138,44,.28);border-radius:var(--rsm);padding:12px 14px;font-size:12px;color:#6A4800;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.noti{flex-shrink:0;font-size:14px;margin-top:1px}
+.notr{background:var(--redbg);border:1px solid rgba(136,32,32,.2);border-radius:var(--rsm);padding:12px 14px;font-size:12px;color:#6A1010;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+
+/* ── FIXED BOTTOM BAR ── */
+.fbar{position:fixed;bottom:0;left:0;right:0;z-index:55;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--borderg);padding:11px 14px;padding-bottom:calc(11px + env(safe-area-inset-bottom));display:flex;gap:9px;max-width:600px;margin:0 auto}
+.btnback{background:transparent;border:1.5px solid var(--borderg);border-radius:var(--rsm);padding:13px 18px;font-size:14px;font-weight:600;color:var(--muted);min-width:72px;transition:all .2s}
+.btnback:hover{border-color:var(--muted);color:var(--ink)}
+.btnnext{flex:1;background:var(--ink);color:#fff;border-radius:var(--rsm);padding:14px 20px;font-size:15px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s}
+.btnnext:hover{opacity:.87}
+.btnnext:disabled{opacity:.5;pointer-events:none}
+.btnnext.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink)}
+.btnbig{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--rsm);padding:14px 20px;font-size:15px;font-weight:700;transition:opacity .2s;width:100%}
+.btnbig:hover{opacity:.87}
+.btnbig.ink{background:var(--ink);color:#fff}
+.btnbig.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink)}
+.btnbig.wa{background:var(--wa);color:#fff}
+.btnbig.out{background:transparent;border:1.5px solid var(--borderg);color:var(--muted)}
+
+/* ── SUCCESS ── */
+.succpg{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 18px 100px;max-width:480px;margin:0 auto}
+.succring{width:90px;height:90px;border-radius:50%;background:linear-gradient(140deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:22px;box-shadow:var(--s3)}
+.succpg h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--ink);margin-bottom:10px;line-height:1.2}
+.succpg .sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.reftag{background:var(--ink);color:var(--gold3);border-radius:var(--rsm);padding:10px 20px;font-family:'Courier New',monospace;font-size:14px;font-weight:700;letter-spacing:2px;display:inline-block;margin:14px auto}
+.wadcard{width:100%;background:linear-gradient(140deg,#155F3C,#1D7A4E);border-radius:var(--r);padding:20px;margin-top:18px;text-align:left}
+.wadcard h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.wadcard p{font-size:12px;color:rgba(255,255,255,.75);line-height:1.55}
+.watl{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.watli{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:var(--rsm);padding:9px 12px}
+.watlio{font-size:16px;flex-shrink:0;margin-top:1px}
+.watlit{font-size:12px;color:rgba(255,255,255,.85);line-height:1.4}
+.watlit strong{color:#fff;display:block;margin-bottom:1px}
+
+/* ── ADMIN ── */
+.awrap{padding:18px 14px 80px;max-width:680px;margin:0 auto}
+.ahd{margin-bottom:18px}
+.ahd h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.ahd p{font-size:13px;color:var(--muted)}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
+@media(max-width:440px){.statrow{grid-template-columns:repeat(2,1fr)}}
+.statbox{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s1);padding:14px 12px;text-align:center}
+.statn{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--ink);line-height:1}
+.statn.gold{color:var(--gold)}.statn.green{color:var(--green)}.statn.red{color:var(--red)}
+.statl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.wacfg{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s1);padding:16px;margin-bottom:12px}
+.wacfg h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.wacfgrow{display:flex;gap:8px}
+.wacfgrow input{flex:1;font-size:14px;color:var(--ink);background:#FAFAF8;border:1.5px solid var(--borderg);border-radius:var(--rsm);padding:9px 12px;outline:none;-webkit-appearance:none}
+.wacfgrow input:focus{border-color:var(--wa)}
+.btsavewa{background:var(--wa);color:#fff;border-radius:var(--rsm);padding:9px 14px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.filterbar{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.filterbar::-webkit-scrollbar{display:none}
+.ftab{background:transparent;border:1.5px solid var(--borderg);border-radius:100px;padding:6px 15px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;transition:all .2s}
+.ftab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ftab:hover:not(.on){border-color:var(--muted)}
+
+/* ── APP CARDS ── */
+.apcard{background:var(--white);border-radius:var(--r);border:1px solid var(--borderg);box-shadow:var(--s1);margin-bottom:12px;overflow:hidden}
+.apctop{padding:14px 16px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--borderg)}
+.apava{width:44px;height:44px;border-radius:50%;flex-shrink:0;border:2px solid var(--borderg);background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px}
+.apava img{width:100%;height:100%;object-fit:cover}
+.apinfo{flex:1;min-width:0}
+.apname{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.apmeta{font-size:11px;color:var(--muted);line-height:1.5}
+.pill{padding:4px 9px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;flex-shrink:0}
+.pillp{background:#FEF3C7;color:#92400E}
+.pilla{background:var(--greenbg);color:var(--green)}
+.pillr{background:var(--redbg);color:var(--red)}
+.apcbody{padding:13px 16px}
+.apdg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.apdl{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:2px}
+.apdv{font-size:12px;font-weight:700;color:var(--ink)}
+.apthumbs{display:flex;gap:8px;margin-bottom:12px}
+.apthw{flex:1}
+.apth{width:100%;height:64px;object-fit:cover;border-radius:var(--rsm);border:1px solid var(--borderg);cursor:pointer;display:block}
+.apthl{font-size:10px;color:var(--muted);margin-top:3px;text-align:center}
+.apacts{display:flex;gap:7px;flex-wrap:wrap}
+.actb{flex:1;min-width:80px;border-radius:var(--rsm);padding:10px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;transition:opacity .2s}
+.actb:hover{opacity:.85}
+.actapp{background:var(--green);color:#fff}
+.actrej{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.actrej:hover{background:var(--red);color:#fff}
+.actcert{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink)}
+.actrj{background:var(--red);color:#fff}
+.actwa{background:var(--wa);color:#fff}
+.actout{background:transparent;border:1.5px solid var(--borderg);color:var(--muted)}
+.actdel{background:transparent;border:1.5px solid rgba(136,32,32,.3);color:var(--red)}
+.emptyst{text-align:center;padding:48px 16px}
+.emptyico{font-size:40px;margin-bottom:12px;opacity:.4}
+.emptyst h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.emptyst p{font-size:12px;color:var(--muted)}
+
+/* ── LOGIN ── */
+.loginwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100dvh - 58px);padding:32px 20px}
+.logincard{background:var(--white);border-radius:var(--rlg);border:1px solid var(--borderg);box-shadow:var(--s3);padding:36px 28px;width:100%;max-width:380px;text-align:center}
+.loginseal{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 18px}
+.logincard h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.logincard p{font-size:13px;color:var(--muted);margin-bottom:24px}
+
+/* ── CERT PAGE ── */
+#pgcert{background:var(--cream);min-height:100dvh}
+.certtopbar{background:var(--white);border-bottom:1px solid var(--borderg);padding:10px 14px;display:flex;gap:9px;position:sticky;top:58px;z-index:40}
+.btnprint{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:var(--rsm);padding:11px;font-size:14px;font-weight:700;transition:opacity .2s}
+.btnprint:hover{opacity:.85}
+.btnbackcert{background:transparent;border:1.5px solid var(--borderg);border-radius:var(--rsm);padding:11px 14px;font-size:14px;font-weight:600;color:var(--muted)}
+.certouter{padding:14px;max-width:820px;margin:0 auto}
+
+/* ── CERTIFICATE ── */
+.cert{background:#fff;border-radius:4px;box-shadow:var(--s4);border:1px solid rgba(0,0,0,.07);overflow:hidden}
+.certbanner{background:var(--ink);padding:38px 28px 28px;text-align:center;position:relative;overflow:hidden}
+.certbanner::before{content:'';position:absolute;top:-60px;left:-60px;width:220px;height:220px;border:1.5px solid rgba(182,138,44,.12);border-radius:50%;pointer-events:none}
+.certbanner::after{content:'';position:absolute;bottom:-70px;right:-70px;width:260px;height:260px;border:1.5px solid rgba(182,138,44,.12);border-radius:50%;pointer-events:none}
+.certcrown{font-size:44px;margin-bottom:10px;position:relative;z-index:1;display:block}
+.certauth{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold3);margin-bottom:7px;position:relative;z-index:1}
+.certtitle{font-family:'Playfair Display',serif;font-size:clamp(20px,5vw,32px);font-weight:800;color:#fff;letter-spacing:-.3px;position:relative;z-index:1}
+.certsub{font-family:'Cormorant Garamond',serif;font-size:14px;color:rgba(255,255,255,.4);margin-top:5px;font-style:italic;position:relative;z-index:1}
+.certdeco{display:flex;align-items:center;gap:10px;padding:14px 28px 0}
+.certdeco::before,.certdeco::after{content:'';flex:1;height:1px;background:var(--border)}
+.certdiamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.certbody{padding:22px 28px 26px}
+.certphotorow{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
+.certphoto{width:86px;flex-shrink:0}
+.certphoto img{width:86px;height:108px;object-fit:cover;border-radius:3px;border:3px solid var(--ink);display:block}
+.certphotoph{width:86px;height:108px;background:var(--cream);border:3px solid var(--ink);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--muted);text-align:center}
+.certphotoph span{font-size:22px}
+.certstmt{flex:1}
+.certstmt p{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:2px}
+.certaname{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,24px);font-weight:700;color:var(--ink);display:block;line-height:1.2;margin:4px 0 8px}
+.certappbadge{display:inline-flex;align-items:center;gap:6px;background:var(--greenbg);border:1.5px solid var(--green);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+.certrejbadge{display:inline-flex;align-items:center;gap:6px;background:var(--redbg);border:1.5px solid var(--red);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.certinfogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--cream);border-radius:var(--rsm);padding:16px;border:1px solid rgba(0,0,0,.04);margin-bottom:20px}
+.certfield label{font-size:7px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+.certfield span{font-size:13px;font-weight:700;color:var(--ink)}
+.certpptimg{width:100%;max-height:88px;object-fit:contain;border:1px solid var(--borderg);border-radius:var(--rsm);display:block;margin-bottom:18px}
+.certfrow{display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.certstamp{display:flex;align-items:center;gap:10px;border:2.5px solid var(--green);border-radius:4px;padding:9px 16px}
+.certstampw{font-size:18px;font-weight:900;letter-spacing:5px;color:var(--green);text-transform:uppercase}
+.certrejstamp{display:flex;align-items:center;gap:10px;border:2.5px solid var(--red);border-radius:4px;padding:9px 16px}
+.certrejstampw{font-size:18px;font-weight:900;letter-spacing:5px;color:var(--red);text-transform:uppercase}
+.certrefarea{text-align:right}
+.certqr{width:52px;height:52px;background:var(--ink);border-radius:4px;margin-left:auto;margin-bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;font-weight:800;letter-spacing:1px;color:var(--gold3)}
+.certrefnum{font-size:9px;color:var(--muted);font-family:'Courier New',monospace}
+.certbar{background:var(--ink);padding:13px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.certbar p{font-size:10px;color:rgba(255,255,255,.3)}
+.certbar strong{color:var(--gold3)}
+
+/* ── MODAL ── */
+.modalbg{display:none;position:fixed;inset:0;z-index:90;background:rgba(11,24,41,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);align-items:flex-end;justify-content:center}
+@media(min-width:520px){.modalbg{align-items:center}}
+.modalbg.on{display:flex}
+.modalsheet{background:var(--white);border-radius:var(--rlg) var(--rlg) 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:460px;text-align:center;animation:shup .28s ease}
+@media(min-width:520px){.modalsheet{border-radius:var(--rlg);padding:30px}}
+@keyframes shup{from{transform:translateY(36px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mhandle{width:38px;height:4px;background:#E0E6EE;border-radius:100px;margin:0 auto 18px}
+@media(min-width:520px){.mhandle{display:none}}
+.mico{font-size:48px;margin-bottom:13px}
+.modalsheet h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.modalsheet p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.macts{display:flex;flex-direction:column;gap:8px}
+.mbtn{border-radius:var(--rsm);padding:13px;font-size:14px;font-weight:700;transition:opacity .2s}
+.mbtn:hover{opacity:.87}
+.mbtn.ink{background:var(--ink);color:#fff}
+.mbtn.green{background:var(--green);color:#fff}
+.mbtn.red{background:var(--red);color:#fff}
+.mbtn.ghost{background:transparent;border:1.5px solid var(--borderg);color:var(--muted)}
+
+/* ── IMAGE VIEWER ── */
+#imgview{display:none;position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.92);align-items:center;justify-content:center}
+#imgview.on{display:flex}
+#imgview img{max-width:92vw;max-height:85dvh;border-radius:var(--rsm)}
+#imgclose{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:100px;width:36px;height:36px;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));right:14px;background:var(--ink);color:#fff;padding:11px 15px;border-radius:var(--rsm);font-size:13px;font-weight:500;border-left:3px solid var(--gold);box-shadow:var(--s3);z-index:80;transform:translateY(16px);opacity:0;transition:all .28s;max-width:270px;pointer-events:none;line-height:1.4}
+#toast.on{transform:translateY(0);opacity:1}
+#toast.err{border-left-color:#C0392B}
+
+/* ── LOADER ── */
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .65s linear infinite;display:inline-block;flex-shrink:0}
+.spin.dark{border:2.5px solid rgba(11,24,41,.2);border-top-color:var(--ink)}
+@keyframes sp{to{transform:rotate(360deg)}}
+#pageloader{display:none;position:fixed;inset:0;z-index:100;background:rgba(11,24,41,.5);align-items:center;justify-content:center}
+#pageloader.on{display:flex}
+.plbox{background:var(--white);border-radius:var(--r);padding:28px 36px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:14px;font-weight:600;color:var(--ink)}
+
+/* ── PRINT ── */
+@media print{
+  #hdr,.certtopbar,.certouter>*:not(.cert){display:none!important}
+  #pgcert{background:#fff}
+  .certouter{padding:0}
+  .cert{box-shadow:none;border:none}
+  body{background:#fff}
+  @page{margin:0}
+}
+@media(max-width:360px){
+  .certbody{padding:18px 16px}
+  .certbanner{padding:28px 18px 20px}
+  .certbar{padding:12px 16px}
+  .certinfogrid{grid-template-columns:1fr}
+  .certfrow{flex-direction:column}
+  .certphotorow{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="pageloader"><div class="plbox"><div class="spin dark"></div>Loading…</div></div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="hlogo" onclick="nav('home')">
+    <div class="hseal">🇬🇧</div>
+    <div><div class="hname">UK Visa <span style="color:var(--gold3)">Portal</span></div><div class="hsub">Official Application System</div></div>
+  </div>
+  <nav class="hnav">
+    <button class="hnb on" id="nb-home" onclick="nav('home')">Home</button>
+    <button class="hnb" id="nb-apply" onclick="nav('apply')">Apply</button>
+    <button class="hnb" id="nb-admin" onclick="adminGate()">Admin</button>
+  </nav>
+</header>
+
+<!-- IMAGE VIEWER -->
+<div id="imgview" onclick="closeImg()"><img id="imgviewimg" src="" alt=""><button id="imgclose" onclick="closeImg()">✕</button></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hbadge">Official UK Government Portal</div>
+    <h1 class="hh1">Your UK Visa,<br><em>Simplified</em></h1>
+    <p class="hp">Apply online. Upload your documents. Get notified on WhatsApp. Receive your official approval certificate.</p>
+    <div class="hbtns">
+      <button class="btnbig ink" onclick="nav('apply')">Start Application →</button>
+      <button class="btnbig" style="border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.65);background:transparent" onclick="adminGate()">Admin Portal</button>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="feat"><div class="feat-i">📱</div><div class="feat-t">WhatsApp Updates</div><div class="feat-d">Decision sent to your WhatsApp within 15 business days</div></div>
+    <div class="feat"><div class="feat-i">📷</div><div class="feat-t">Upload Documents</div><div class="feat-d">Photo & passport uploaded directly in the browser</div></div>
+    <div class="feat"><div class="feat-i">📄</div><div class="feat-t">Official Certificate</div><div class="feat-d">Printable approval document with your photo & details</div></div>
+    <div class="feat"><div class="feat-i">🔒</div><div class="feat-t">Secure Backend</div><div class="feat-d">All data stored in PostgreSQL — not just on your device</div></div>
+  </div>
+</div>
+
+<!-- ══════════════ APPLY ══════════════ -->
+<div class="pg" id="pg-apply">
+  <div id="progwrap">
+    <div class="prow">
+      <div class="pstep cur" id="ps-1"><div class="pdot">1</div><div class="plbl">Account</div></div>
+      <div class="pstep" id="ps-2"><div class="pdot">2</div><div class="plbl">Personal</div></div>
+      <div class="pstep" id="ps-3"><div class="pdot">3</div><div class="plbl">Travel</div></div>
+      <div class="pstep" id="ps-4"><div class="pdot">4</div><div class="plbl">Documents</div></div>
+      <div class="pstep" id="ps-5"><div class="pdot">5</div><div class="plbl">Review</div></div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="fwrap" id="step-1">
+    <div class="card">
+      <div class="chd"><div class="cico">🔑</div><div><h2>Create Account</h2><p>Register to track your application and receive WhatsApp updates.</p></div></div>
+      <div class="cbd">
+        <div class="slbl">Basic Details</div>
+        <div class="fg c2">
+          <div class="f" id="f-r_fname"><label>First Name<span class="req">*</span></label><input type="text" id="r_fname" placeholder="First name" autocomplete="given-name"><span class="ferr">Required</span></div>
+          <div class="f" id="f-r_lname"><label>Last Name<span class="req">*</span></label><input type="text" id="r_lname" placeholder="Last name" autocomplete="family-name"><span class="ferr">Required</span></div>
+        </div>
+        <div class="fg">
+          <div class="f" id="f-r_email"><label>Email Address<span class="req">*</span></label><input type="email" id="r_email" placeholder="yourname@gmail.com" autocomplete="email" inputmode="email"><span class="ferr">Enter a valid email</span></div>
+        </div>
+        <div class="fg c2">
+          <div class="f" id="f-r_pass"><label>Password<span class="req">*</span></label><input type="password" id="r_pass" placeholder="Min. 8 characters" autocomplete="new-password"><span class="ferr">Min. 8 characters</span></div>
+          <div class="f" id="f-r_conf"><label>Confirm Password<span class="req">*</span></label><input type="password" id="r_conf" placeholder="Repeat" autocomplete="new-password"><span class="ferr">Passwords must match</span></div>
+        </div>
+        <div class="slbl">WhatsApp Contact</div>
+        <div class="wainput">
+          <div class="waititle"><div class="waico">📱</div><h3>WhatsApp Number</h3></div>
+          <p class="wadesc">We will contact you on WhatsApp within <strong>15 business days</strong> with your decision.</p>
+          <div class="warow">
+            <div class="wacc">+<input type="text" id="r_wa_cc" value="44" style="width:32px;border:none;background:transparent;outline:none;font-weight:700;color:#0E5C2E;padding:0;font-size:14px" inputmode="numeric" maxlength="4"></div>
+            <input type="tel" id="r_wa_num" placeholder="7700 900123" inputmode="tel" autocomplete="tel">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fbar"><button class="btnnext" onclick="s1next()">Continue →</button></div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="fwrap" id="step-2" style="display:none">
+    <div class="card">
+      <div class="chd"><div class="cico">🪪</div><div><h2>Personal Information</h2><p>Enter details exactly as they appear on your passport.</p></div></div>
+      <div class="cbd">
+        <div class="slbl">Full Name</div>
+        <div class="fg c3">
+          <div class="f" id="f-p_fn"><label>First Name<span class="req">*</span></label><input type="text" id="p_fn" autocomplete="given-name"></div>
+          <div class="f"><label>Middle Name</label><input type="text" id="p_mn" placeholder="Optional"></div>
+          <div class="f" id="f-p_ln"><label>Last Name<span class="req">*</span></label><input type="text" id="p_ln" autocomplete="family-name"></div>
+        </div>
+        <div class="slbl">Identity</div>
+        <div class="fg c2">
+          <div class="f" id="f-p_dob"><label>Date of Birth<span class="req">*</span></label><input type="date" id="p_dob"></div>
+          <div class="f" id="f-p_gen"><label>Gender<span class="req">*</span></label><select id="p_gen"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+          <div class="f" id="f-p_nat"><label>Nationality<span class="req">*</span></label><input type="text" id="p_nat" placeholder="Country of citizenship"></div>
+          <div class="f"><label>Marital Status</label><select id="p_marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+          <div class="f"><label>Occupation</label><input type="text" id="p_job" placeholder="Your profession"></div>
+        </div>
+        <div class="slbl">Passport</div>
+        <div class="fg c2">
+          <div class="f" id="f-p_pno"><label>Passport Number<span class="req">*</span></label><input type="text" id="p_pno" placeholder="e.g. AB1234567" autocomplete="off"></div>
+          <div class="f" id="f-p_pexp"><label>Expiry Date<span class="req">*</span></label><input type="date" id="p_pexp"></div>
+          <div class="f" id="f-p_piss"><label>Country of Issue<span class="req">*</span></label><input type="text" id="p_piss" placeholder="Issuing country"></div>
+        </div>
+        <div class="fg">
+          <div class="f" id="f-p_addr"><label>Home Address<span class="req">*</span></label><input type="text" id="p_addr" placeholder="Full residential address" autocomplete="street-address"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fbar"><button class="btnback" onclick="gostep(1)">← Back</button><button class="btnnext" onclick="s2next()">Continue →</button></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="fwrap" id="step-3" style="display:none">
+    <div class="card">
+      <div class="chd"><div class="cico">✈️</div><div><h2>Travel Details</h2><p>Provide your UK visit information.</p></div></div>
+      <div class="cbd">
+        <div class="slbl">Visa & Dates</div>
+        <div class="fg c2">
+          <div class="f" id="f-t_type"><label>Visa Type<span class="req">*</span></label>
+            <select id="t_type"><option value="">Select type</option><option>Visit Visa (Standard)</option><option>Business Visa</option><option>Student Visa (CAS)</option><option>Skilled Worker Visa</option><option>Transit Visa</option><option>Medical Visa</option><option>Family Reunion Visa</option><option>Spouse / Partner Visa</option></select>
+          </div>
+          <div class="f"><label>Port of Entry</label><input type="text" id="t_port" placeholder="e.g. Heathrow Airport"></div>
+          <div class="f" id="f-t_arr"><label>Arrival Date<span class="req">*</span></label><input type="date" id="t_arr"></div>
+          <div class="f" id="f-t_dep"><label>Departure Date<span class="req">*</span></label><input type="date" id="t_dep"></div>
+        </div>
+        <div class="slbl">Purpose & Stay</div>
+        <div class="fg">
+          <div class="f" id="f-t_purpose"><label>Purpose of Visit<span class="req">*</span></label><textarea id="t_purpose" placeholder="Describe the purpose of your visit in detail…"></textarea></div>
+        </div>
+        <div class="fg c2">
+          <div class="f"><label>UK Accommodation</label><input type="text" id="t_hotel" placeholder="Hotel or host address"></div>
+          <div class="f"><label>Monthly Income (GBP)</label><input type="number" id="t_income" placeholder="2000" inputmode="numeric"></div>
+          <div class="f"><label>Ever Refused a UK Visa?</label><select id="t_refused"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+          <div class="f"><label>Emergency Contact</label><input type="text" id="t_emergency" placeholder="Name & phone"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fbar"><button class="btnback" onclick="gostep(2)">← Back</button><button class="btnnext" onclick="s3next()">Continue →</button></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="fwrap" id="step-4" style="display:none">
+    <div class="card">
+      <div class="chd"><div class="cico">📎</div><div><h2>Upload Documents</h2><p>Upload your photo and passport photo page.</p></div></div>
+      <div class="cbd">
+        <div class="slbl">Your Photograph <span class="req">*</span></div>
+        <div class="upbox" id="upphoto">
+          <input type="file" id="photo-file" accept="image/*" capture="user" onchange="handleFile('photo')">
+          <div id="photo-ph"><div class="upico">🤳</div><div class="upt">Upload Your Photo</div><div class="ups">Passport-style · White background · JPG/PNG · Max 10MB</div></div>
+          <div class="upprev" id="photo-prev"><img id="photo-img" alt="Photo"><button class="uprm" onclick="rmFile(event,'photo')">✕</button></div>
+        </div>
+        <div class="slbl" style="margin-top:20px">Passport Photo Page <span class="req">*</span></div>
+        <div class="upbox" id="uppassport">
+          <input type="file" id="passport-file" accept="image/*,.pdf" onchange="handleFile('passport')">
+          <div id="passport-ph"><div class="upico">🛂</div><div class="upt">Upload Passport Photo Page</div><div class="ups">Open to biographical data page · JPG/PNG/PDF · Max 10MB</div></div>
+          <div class="upprev" id="passport-prev"><img id="passport-img" alt="Passport"><button class="uprm" onclick="rmFile(event,'passport')">✕</button></div>
+          <div class="upfn" id="passport-fn"></div>
+        </div>
+        <div class="slbl" style="margin-top:20px">Supporting Documents Checklist</div>
+        <div class="cklist">
+          <div class="cki" onclick="tck(this)"><div class="ckbox"></div><div class="cklbl"><strong>Valid Passport</strong><span>Min. 6 months validity beyond intended stay</span></div></div>
+          <div class="cki" onclick="tck(this)"><div class="ckbox"></div><div class="cklbl"><strong>Bank Statements (Last 3–6 months)</strong><span>Showing sufficient funds for your stay</span></div></div>
+          <div class="cki" onclick="tck(this)"><div class="ckbox"></div><div class="cklbl"><strong>Proof of Accommodation in UK</strong><span>Hotel booking or invitation letter</span></div></div>
+          <div class="cki" onclick="tck(this)"><div class="ckbox"></div><div class="cklbl"><strong>Travel Itinerary / Confirmed Flights</strong><span>Return flight booking confirmation</span></div></div>
+          <div class="cki" onclick="tck(this)"><div class="ckbox"></div><div class="cklbl"><strong>Biometric Passport Photograph</strong><span>Recent, white background, full face visible</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fbar"><button class="btnback" onclick="gostep(3)">← Back</button><button class="btnnext" onclick="s4next()">Review Application →</button></div>
+  </div>
+
+  <!-- STEP 5 REVIEW -->
+  <div class="fwrap" id="step-5" style="display:none">
+    <div class="card">
+      <div class="chd"><div class="cico">📋</div><div><h2>Review Application</h2><p>Verify all details before submitting.</p></div></div>
+      <div class="cbd" id="review-body"></div>
+    </div>
+    <div class="card"><div class="cbd"><div class="notice"><div class="noti">⚖️</div><div>By submitting, I declare all information is accurate and complete. Providing false information is a criminal offence under the UK Fraud Act 2006.</div></div></div></div>
+    <div class="fbar"><button class="btnback" onclick="gostep(4)">← Edit</button><button class="btnnext gold" id="submit-btn" onclick="submitApp()">Submit Application ✦</button></div>
+  </div>
+
+  <!-- STEP 6 SUCCESS -->
+  <div class="fwrap" id="step-6" style="display:none;padding-bottom:40px">
+    <div class="succpg">
+      <div class="succring">🎉</div>
+      <h2>Application Submitted!</h2>
+      <p class="sub">Your UK visa application has been received and saved to our database.</p>
+      <p class="sub">Your reference number:</p>
+      <div class="reftag" id="s-ref">UKVI-XXXX</div>
+      <p class="sub">Confirmation sent to <strong id="s-email"></strong></p>
+      <div class="wadcard">
+        <h3>📱 We'll Message You on WhatsApp</h3>
+        <p>We will contact <strong id="s-wa"></strong> with our decision.</p>
+        <div class="watl">
+          <div class="watli"><div class="watlio">📨</div><div class="watlit"><strong>Today</strong>Confirmation message sent to your WhatsApp</div></div>
+          <div class="watli"><div class="watlio">📋</div><div class="watlit"><strong>Within 15 Business Days</strong>Final decision sent via WhatsApp</div></div>
+          <div class="watli"><div class="watlio">🎉</div><div class="watlit"><strong>If Approved</strong>Download your official visa approval certificate</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:16px">
+        <button class="btnbig wa" id="wa-now-btn" onclick="sendWaConfirm()">💬 Open WhatsApp Confirmation</button>
+        <button class="btnbig out" onclick="nav('home')">Return to Home</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /pg-apply -->
+
+<!-- ══════════════ ADMIN LOGIN ══════════════ -->
+<div class="pg" id="pg-login">
+  <div class="loginwrap">
+    <div class="logincard">
+      <div class="loginseal">🛡️</div>
+      <h2>Admin Access</h2>
+      <p>Sign in to manage applications and send decisions.</p>
+      <div class="fg" style="text-align:left;margin-bottom:12px">
+        <div class="f"><label>Username</label><input type="text" id="luser" placeholder="admin" autocomplete="username"></div>
+      </div>
+      <div class="fg" style="text-align:left;margin-bottom:16px">
+        <div class="f"><label>Password</label><input type="password" id="lpw" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      </div>
+      <button class="btnbig ink" onclick="doLogin()">Sign In →</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:14px">Default: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ADMIN PANEL ══════════════ -->
+<div class="pg" id="pg-admin">
+  <div class="awrap">
+    <div class="ahd"><h1>Admin Portal</h1><p>Manage applications · Send WhatsApp decisions · Issue certificates</p></div>
+    <div class="wacfg">
+      <h3>📱 Admin WhatsApp Number</h3>
+      <div class="wacfgrow">
+        <input type="tel" id="admin-wa" placeholder="+44 7700 000000" inputmode="tel">
+        <button class="btsavewa" onclick="saveAdminWa()">Save</button>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px">Clicking "WhatsApp" on an application opens WhatsApp with a pre-written decision message.</p>
+    </div>
+    <div class="wacfg">
+      <h3>🔑 Change Admin Password</h3>
+      <div class="wacfgrow">
+        <input type="password" id="newpw" placeholder="New password (min. 6 chars)">
+        <button class="btsavewa" style="background:var(--ink)" onclick="changePw()">Update</button>
+      </div>
+    </div>
+    <div class="statrow">
+      <div class="statbox"><div class="statn gold" id="st-total">—</div><div class="statl">Total</div></div>
+      <div class="statbox"><div class="statn" id="st-pending">—</div><div class="statl">Pending</div></div>
+      <div class="statbox"><div class="statn green" id="st-approved">—</div><div class="statl">Approved</div></div>
+      <div class="statbox"><div class="statn red" id="st-rejected">—</div><div class="statl">Rejected</div></div>
+    </div>
+    <div class="filterbar">
+      <button class="ftab on" onclick="setFilter('all',this)">All</button>
+      <button class="ftab" onclick="setFilter('pending',this)">⏳ Pending</button>
+      <button class="ftab" onclick="setFilter('approved',this)">✅ Approved</button>
+      <button class="ftab" onclick="setFilter('rejected',this)">❌ Rejected</button>
+    </div>
+    <div id="admin-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════ CERTIFICATE ══════════════ -->
+<div class="pg" id="pg-cert">
+  <div class="certtopbar">
+    <button class="btnprint" onclick="window.print()">🖨 Print / Save as PDF</button>
+    <button class="btnbackcert" onclick="nav('admin')">← Back</button>
+  </div>
+  <div class="certouter"><div class="cert" id="cert-doc"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modalbg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modalsheet">
+    <div class="mhandle"></div>
+    <div class="mico" id="m-ico">⚠️</div>
+    <h2 id="m-title">Confirm</h2>
+    <p id="m-body">Are you sure?</p>
+    <div class="macts">
+      <button class="mbtn ink" id="m-confirm">Confirm</button>
+      <button class="mbtn ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   CONFIG
+══════════════════════════════════════ */
+const API = ''; // same origin — empty = relative URLs
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+let token       = sessionStorage.getItem('ukv_token') || '';
+let curFilter   = 'all';
+let curStep     = 1;
+let pendingDec  = null;
+const fd        = {};
+const up        = { photo: null, passport: null };
+
+/* ══════════════════════════════════════
+   API HELPERS
+══════════════════════════════════════ */
+async function apiFetch(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers });
+  return res;
+}
+
+async function apiJSON(path, opts = {}) {
+  const res = await apiFetch(path, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+function nav(pg) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.hnb').forEach(b => b.classList.remove('on'));
+  const pgMap = { home:'pg-home', apply:'pg-apply', admin:'pg-admin', login:'pg-login', cert:'pg-cert' };
+  const nbMap = { home:'nb-home', apply:'nb-apply', admin:'nb-admin', login:'nb-admin', cert:'nb-admin' };
+  document.getElementById(pgMap[pg] || 'pg-home').classList.add('on');
+  if (nbMap[pg]) document.getElementById(nbMap[pg])?.classList.add('on');
+  if (pg === 'apply') { curStep = 1; showStep(1); }
+  if (pg === 'admin') { loadAdmin(); loadAdminSettings(); }
+  window.scrollTo(0, 0);
+}
+
+function adminGate() {
+  if (token) nav('admin');
+  else nav('login');
+}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+async function doLogin() {
+  const username = document.getElementById('luser').value.trim();
+  const password = document.getElementById('lpw').value;
+  if (!username || !password) { toast('Enter username and password', true); return; }
+  try {
+    showLoader(true);
+    const data = await apiJSON('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    token = data.token;
+    sessionStorage.setItem('ukv_token', token);
+    document.getElementById('lpw').value = '';
+    nav('admin');
+  } catch (err) {
+    toast(err.message || 'Login failed', true);
+  } finally {
+    showLoader(false);
+  }
+}
+
+async function changePw() {
+  const newPassword = document.getElementById('newpw').value.trim();
+  if (newPassword.length < 6) { toast('Min. 6 characters', true); return; }
+  try {
+    await apiJSON('/api/admin/change-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ newPassword }),
+    });
+    document.getElementById('newpw').value = '';
+    toast('Password updated ✓');
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+async function saveAdminWa() {
+  const value = document.getElementById('admin-wa').value.trim();
+  try {
+    await apiJSON('/api/admin/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: 'admin_wa', value }),
+    });
+    toast('WhatsApp number saved ✓');
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+async function loadAdminSettings() {
+  try {
+    const data = await apiJSON('/api/admin/settings');
+    if (data.admin_wa) document.getElementById('admin-wa').value = data.admin_wa;
+  } catch {}
+}
+
+/* ══════════════════════════════════════
+   STEP RENDERING
+══════════════════════════════════════ */
+function showStep(n) {
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById('step-' + i);
+    if (el) el.style.display = i === n ? 'block' : 'none';
+  }
+  for (let i = 1; i <= 5; i++) {
+    const ps = document.getElementById('ps-' + i);
+    if (!ps) continue;
+    ps.className = 'pstep';
+    const dot = ps.querySelector('.pdot');
+    if (i < n) { ps.classList.add('done'); dot.textContent = '✓'; }
+    else if (i === n) { ps.classList.add('cur'); dot.textContent = i; }
+    else dot.textContent = i;
+  }
+  window.scrollTo(0, 0);
+}
+
+function gostep(n) { curStep = n; showStep(n); }
+
+/* ══════════════════════════════════════
+   FIELD HELPERS
+══════════════════════════════════════ */
+const gv  = id => (document.getElementById(id)?.value || '').trim();
+const ferr = (id, show) => document.getElementById('f-' + id)?.classList.toggle('err', show);
+const cerr = (...ids) => ids.forEach(id => ferr(id, false));
+
+/* ══════════════════════════════════════
+   STEP VALIDATORS
+══════════════════════════════════════ */
+function s1next() {
+  cerr('r_fname','r_lname','r_email','r_pass','r_conf');
+  let ok = true;
+  if (!gv('r_fname'))                             { ferr('r_fname', true); ok = false; }
+  if (!gv('r_lname'))                             { ferr('r_lname', true); ok = false; }
+  if (!gv('r_email') || !gv('r_email').includes('@')) { ferr('r_email', true); ok = false; }
+  if (gv('r_pass').length < 8)                    { ferr('r_pass', true); ok = false; }
+  if (gv('r_pass') !== gv('r_conf'))              { ferr('r_conf', true); ok = false; }
+  if (!gv('r_wa_num')) { toast('Enter your WhatsApp number', true); ok = false; }
+  if (!ok) { toast('Fix the highlighted fields', true); return; }
+  fd.r_fname = gv('r_fname'); fd.r_lname = gv('r_lname');
+  fd.r_email = gv('r_email');
+  fd.wa_cc   = gv('r_wa_cc') || '44';
+  fd.wa_num  = gv('r_wa_num').replace(/\s/g, '');
+  fd.wa_full = '+' + fd.wa_cc + fd.wa_num;
+  gostep(2);
+}
+
+function s2next() {
+  const req = ['p_fn','p_ln','p_dob','p_gen','p_nat','p_pno','p_pexp','p_piss','p_addr'];
+  cerr(...req);
+  let ok = true;
+  req.forEach(id => { if (!gv(id)) { ferr(id, true); ok = false; } });
+  if (!ok) { toast('Fill all required fields', true); return; }
+  ['p_fn','p_mn','p_ln','p_dob','p_gen','p_nat','p_marital','p_job','p_pno','p_pexp','p_piss','p_addr']
+    .forEach(id => { fd[id] = gv(id); });
+  fd.fullName = [fd.p_fn, fd.p_mn, fd.p_ln].filter(Boolean).join(' ');
+  gostep(3);
+}
+
+function s3next() {
+  const req = ['t_type','t_arr','t_dep','t_purpose'];
+  cerr(...req);
+  let ok = true;
+  req.forEach(id => { if (!gv(id)) { ferr(id, true); ok = false; } });
+  if (gv('t_arr') && gv('t_dep') && new Date(gv('t_dep')) <= new Date(gv('t_arr'))) {
+    ferr('t_dep', true); toast('Departure must be after arrival', true); return;
+  }
+  if (!ok) { toast('Fill all required fields', true); return; }
+  ['t_type','t_port','t_arr','t_dep','t_purpose','t_hotel','t_income','t_refused','t_emergency']
+    .forEach(id => { fd[id] = gv(id); });
+  gostep(4);
+}
+
+function s4next() {
+  if (!up.photo)    { toast('Upload your photograph first', true); return; }
+  if (!up.passport) { toast('Upload your passport photo page', true); return; }
+  buildReview();
+  gostep(5);
+}
+
+/* ══════════════════════════════════════
+   FILE UPLOAD
+══════════════════════════════════════ */
+function handleFile(type) {
+  const file = document.getElementById(type + '-file').files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { toast('File too large — max 10MB', true); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    up[type] = e.target.result;
+    if (type === 'photo') {
+      document.getElementById('photo-img').src = e.target.result;
+      document.getElementById('photo-prev').style.display = 'block';
+      document.getElementById('photo-ph').style.display = 'none';
+    } else {
+      if (file.type.startsWith('image/')) {
+        document.getElementById('passport-img').src = e.target.result;
+        document.getElementById('passport-prev').style.display = 'block';
+      } else {
+        document.getElementById('passport-fn').style.display = 'block';
+        document.getElementById('passport-fn').textContent = '✓ ' + file.name;
+      }
+      document.getElementById('passport-ph').style.display = 'none';
+    }
+    toast((type === 'photo' ? 'Photo' : 'Passport') + ' uploaded ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+function rmFile(e, type) {
+  e.stopPropagation();
+  up[type] = null;
+  document.getElementById(type + '-file').value = '';
+  document.getElementById(type + '-prev').style.display = 'none';
+  document.getElementById(type + '-ph').style.display = 'block';
+  if (type === 'passport') document.getElementById('passport-fn').style.display = 'none';
+}
+
+function tck(el) {
+  el.classList.toggle('on');
+  el.querySelector('.ckbox').textContent = el.classList.contains('on') ? '✓' : '';
+}
+
+/* ══════════════════════════════════════
+   REVIEW
+══════════════════════════════════════ */
+function buildReview() {
+  document.getElementById('review-body').innerHTML = `
+    <div class="rvblk"><div class="rvt">Account</div><div class="rvgrid">
+      <div class="rvf"><label>Name</label><span>${fd.r_fname} ${fd.r_lname}</span></div>
+      <div class="rvf"><label>Email</label><span>${fd.r_email}</span></div>
+      <div class="rvf"><label>WhatsApp</label><span>${fd.wa_full}</span></div>
+    </div></div>
+    <div class="rvblk"><div class="rvt">Personal Information</div><div class="rvgrid">
+      <div class="rvf"><label>Full Name</label><span>${fd.fullName}</span></div>
+      <div class="rvf"><label>Date of Birth</label><span>${fd.p_dob}</span></div>
+      <div class="rvf"><label>Nationality</label><span>${fd.p_nat}</span></div>
+      <div class="rvf"><label>Gender</label><span>${fd.p_gen}</span></div>
+      <div class="rvf"><label>Passport No.</label><span>${fd.p_pno}</span></div>
+      <div class="rvf"><label>Expiry</label><span>${fd.p_pexp}</span></div>
+      <div class="rvf"><label>Issuing Country</label><span>${fd.p_piss}</span></div>
+      <div class="rvf"><label>Address</label><span>${fd.p_addr}</span></div>
+    </div></div>
+    <div class="rvblk"><div class="rvt">Travel Details</div><div class="rvgrid">
+      <div class="rvf"><label>Visa Type</label><span>${fd.t_type}</span></div>
+      <div class="rvf"><label>Arrival → Departure</label><span>${fd.t_arr} → ${fd.t_dep}</span></div>
+      <div class="rvf" style="grid-column:span 2"><label>Purpose</label><span>${fd.t_purpose}</span></div>
+    </div></div>
+    <div class="rvblk"><div class="rvt">Uploaded Documents</div>
+      <div class="rvimgs">
+        <div class="rvib">${up.photo ? `<img src="${up.photo}" alt="photo">` : '<div style="height:88px;background:var(--cream);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px">🤳</div>'}<p>Applicant Photo</p></div>
+        <div class="rvib">${up.passport && up.passport.startsWith('data:image') ? `<img src="${up.passport}" alt="passport">` : '<div style="height:88px;background:var(--cream);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px">🛂</div>'}<p>Passport Page</p></div>
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════
+   SUBMIT TO API
+══════════════════════════════════════ */
+async function submitApp() {
+  const btn = document.getElementById('submit-btn');
+  btn.innerHTML = '<div class="spin"></div> Submitting…';
+  btn.disabled = true;
+
+  try {
+    const form = new FormData();
+    // Append all text fields
+    const fields = {
+      r_fname: fd.r_fname, r_lname: fd.r_lname, r_email: fd.r_email,
+      wa_cc: fd.wa_cc, wa_num: fd.wa_num,
+      p_fn: fd.p_fn, p_mn: fd.p_mn||'', p_ln: fd.p_ln,
+      p_dob: fd.p_dob, p_gen: fd.p_gen, p_nat: fd.p_nat,
+      p_marital: fd.p_marital||'', p_job: fd.p_job||'',
+      p_pno: fd.p_pno, p_pexp: fd.p_pexp, p_piss: fd.p_piss, p_addr: fd.p_addr,
+      t_type: fd.t_type, t_port: fd.t_port||'',
+      t_arr: fd.t_arr, t_dep: fd.t_dep, t_purpose: fd.t_purpose,
+      t_hotel: fd.t_hotel||'', t_income: fd.t_income||'',
+      t_refused: fd.t_refused||'No', t_emergency: fd.t_emergency||'',
+    };
+    Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+
+    // Convert base64 back to Blob for multipart upload
+    if (up.photo)    form.append('photo',    b64toBlob(up.photo),    'photo.jpg');
+    if (up.passport) form.append('passport', b64toBlob(up.passport), 'passport.jpg');
+
+    const res = await apiFetch('/api/applications', { method: 'POST', body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Submission failed');
+
+    document.getElementById('s-ref').textContent   = data.id;
+    document.getElementById('s-email').textContent = fd.r_email;
+    document.getElementById('s-wa').textContent    = fd.wa_full;
+    gostep(6);
+    toast('Application submitted! Ref: ' + data.id);
+  } catch (err) {
+    toast(err.message || 'Submission failed', true);
+  } finally {
+    btn.innerHTML = 'Submit Application ✦';
+    btn.disabled = false;
+  }
+}
+
+function b64toBlob(dataURI) {
+  const [header, data] = dataURI.split(',');
+  const mime = header.match(/:(.*?);/)[1];
+  const bin  = atob(data);
+  const arr  = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+function sendWaConfirm() {
+  const ref = document.getElementById('s-ref').textContent;
+  const num = fd.wa_cc + fd.wa_num;
+  const msg = encodeURIComponent(
+    `✅ *UK Visa Application Received*\n\nDear ${fd.r_fname},\n\nYour application has been submitted successfully.\n\n📋 *Reference:* ${ref}\n🗓 *Submitted:* ${new Date().toLocaleDateString('en-GB')}\n\nWe will review your application and contact you within *15 business days* with our decision.\n\nThank you,\n— UK Visa Portal`
+  );
+  window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+}
+
+/* ══════════════════════════════════════
+   ADMIN — LOAD APPLICATIONS
+══════════════════════════════════════ */
+async function loadAdmin() {
+  try {
+    showLoader(true);
+    const [statsData, appsData] = await Promise.all([
+      apiJSON('/api/applications/stats'),
+      apiJSON('/api/applications?status=' + curFilter),
+    ]);
+    document.getElementById('st-total').textContent    = statsData.total    || 0;
+    document.getElementById('st-pending').textContent  = statsData.pending  || 0;
+    document.getElementById('st-approved').textContent = statsData.approved || 0;
+    document.getElementById('st-rejected').textContent = statsData.rejected || 0;
+    renderApps(appsData.applications || []);
+  } catch (err) {
+    if (err.message === 'Unauthorised') { token = ''; sessionStorage.removeItem('ukv_token'); nav('login'); }
+    else toast(err.message, true);
+  } finally {
+    showLoader(false);
+  }
+}
+
+function renderApps(list) {
+  const el = document.getElementById('admin-list');
+  if (!list.length) {
+    el.innerHTML = `<div class="emptyst"><div class="emptyico">📭</div><h3>No applications</h3><p>No ${curFilter === 'all' ? '' : curFilter} applications found.</p></div>`;
+    return;
+  }
+  el.innerHTML = list.map(a => buildCard(a)).join('');
+}
+
+function buildCard(a) {
+  const name  = a.full_name || (a.first_name + ' ' + (a.last_name || ''));
+  const pmap  = { pending:'pillp', approved:'pilla', rejected:'pillr' };
+  const date  = new Date(a.submitted_at).toLocaleDateString('en-GB');
+  const ava   = a.photo_data
+    ? `<div class="apava"><img src="${a.photo_data}" alt="${name}"></div>`
+    : `<div class="apava">👤</div>`;
+  const pending  = `<button class="actb actapp" onclick="openDec('${a.id}','approved')">✓ Approve</button><button class="actb actrej" onclick="openDec('${a.id}','rejected')">✕ Reject</button>`;
+  const approved = `<button class="actb actcert" onclick="loadCert('${a.id}')">📄 Certificate</button>`;
+  const rejected = `<button class="actb actrj" onclick="loadRejCert('${a.id}')">📄 Rejection Letter</button>`;
+  return `
+  <div class="apcard">
+    <div class="apctop">
+      ${ava}
+      <div class="apinfo">
+        <div class="apname">${name}</div>
+        <div class="apmeta">${a.email} · 📱 ${a.wa_full}<br>${a.visa_type || '—'} · ${a.nationality || ''} · ${date}</div>
+      </div>
+      <span class="pill ${pmap[a.status] || 'pillp'}">${a.status}</span>
+    </div>
+    <div class="apcbody">
+      <div class="apdg">
+        <div><div class="apdl">Passport No.</div><div class="apdv">${a.passport_no || '—'}</div></div>
+        <div><div class="apdl">Nationality</div><div class="apdv">${a.nationality || '—'}</div></div>
+        <div><div class="apdl">Travel Dates</div><div class="apdv">${a.arrival_date || '—'} → ${a.departure_date || '—'}</div></div>
+        <div><div class="apdl">Reference</div><div class="apdv" style="font-family:monospace;font-size:11px">${a.id}</div></div>
+      </div>
+      ${(a.photo_data || a.passport_data) ? `
+      <div class="apthumbs">
+        ${a.photo_data ? `<div class="apthw"><img class="apth" src="${a.photo_data}" alt="Photo" onclick="openImg('${a.id}','photo_data')"><div class="apthl">Applicant Photo</div></div>` : ''}
+        ${a.passport_data && a.passport_data.startsWith('data:image') ? `<div class="apthw"><img class="apth" src="${a.passport_data}" alt="Passport" onclick="openImg('${a.id}','passport_data')"><div class="apthl">Passport Page</div></div>` : ''}
+      </div>` : ''}
+      <div class="apacts">
+        ${a.status === 'pending'  ? pending  : ''}
+        ${a.status === 'approved' ? approved : ''}
+        ${a.status === 'rejected' ? rejected : ''}
+        <button class="actb actwa" onclick="notifyWa('${a.id}')">💬 WhatsApp</button>
+        ${a.status !== 'pending' ? `<button class="actb actout" onclick="resetApp('${a.id}')">↩ Reset</button>` : ''}
+        <button class="actb actdel" onclick="deleteApp('${a.id}')">🗑</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function setFilter(f, el) {
+  curFilter = f;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  loadAdmin();
+}
+
+/* ══════════════════════════════════════
+   DECISION
+══════════════════════════════════════ */
+// Cache for cert rendering (avoid re-fetch)
+let appCache = {};
+
+function openDec(id, decision) {
+  pendingDec = { id, decision };
+  const isApp = decision === 'approved';
+  document.getElementById('m-ico').textContent   = isApp ? '✅' : '❌';
+  document.getElementById('m-title').textContent = isApp ? 'Approve Application' : 'Reject Application';
+  document.getElementById('m-body').textContent  = `${isApp ? 'Approve' : 'Reject'} this application? A WhatsApp notification will be prepared after confirming.`;
+  const cb = document.getElementById('m-confirm');
+  cb.textContent = isApp ? '✓ Yes, Approve' : '✕ Yes, Reject';
+  cb.className   = 'mbtn ' + (isApp ? 'green' : 'red');
+  cb.onclick = execDec;
+  document.getElementById('modal').classList.add('on');
+}
+
+async function execDec() {
+  const { id, decision } = pendingDec;
+  closeModal();
+  try {
+    showLoader(true);
+    const data = await apiJSON('/api/applications/' + id + '/decide', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision }),
+    });
+    appCache[id] = data.application;
+    toast('Application ' + decision + ' ✓');
+    loadAdmin();
+    notifyWaById(data.application);
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    showLoader(false);
+  }
+}
+
+async function resetApp(id) {
+  try {
+    await apiJSON('/api/applications/' + id + '/reset', { method: 'PATCH' });
+    toast('Reset to pending ✓');
+    loadAdmin();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function deleteApp(id) {
+  if (!confirm('Delete this application? This cannot be undone.')) return;
+  try {
+    await apiJSON('/api/applications/' + id, { method: 'DELETE' });
+    toast('Application deleted');
+    loadAdmin();
+  } catch (err) { toast(err.message, true); }
+}
+
+/* ══════════════════════════════════════
+   WHATSAPP NOTIFY
+══════════════════════════════════════ */
+async function notifyWa(id) {
+  try {
+    const data = await apiJSON('/api/applications/' + id);
+    notifyWaById(data);
+  } catch (err) { toast(err.message, true); }
+}
+
+function notifyWaById(a) {
+  const name = a.full_name || a.first_name;
+  const num  = (a.wa_full || '').replace(/[\s\+\-\(\)]/g, '');
+  let msg = '';
+  if (a.status === 'approved') {
+    msg = `🎉 *UK Visa APPROVED* 🇬🇧\n\nDear ${name},\n\nWe are delighted to inform you that your UK visa application has been *APPROVED*.\n\n📋 Reference: ${a.id}\n🛂 Visa Type: ${a.visa_type || 'N/A'}\n📅 Arrival: ${a.arrival_date || 'N/A'}\n📅 Departure: ${a.departure_date || 'N/A'}\n\nPlease log in to the portal to download your official approval certificate.\n\nCongratulations! 🎉\n— UK Visa Portal`;
+  } else if (a.status === 'rejected') {
+    msg = `📋 *UK Visa — Decision Letter*\n\nDear ${name},\n\nAfter careful review, we regret to inform you that your UK visa application (Ref: ${a.id}) has not been approved at this time.\n\nYou may reapply after 30 days. For assistance, please contact our support team.\n\nWe appreciate your understanding.\n— UK Visa Portal`;
+  } else {
+    msg = `📨 *Application Update*\n\nDear ${name},\n\nYour UK visa application (Ref: ${a.id}) is currently under review. We will contact you within 15 business days.\n\n— UK Visa Portal`;
+  }
+  const url = num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ══════════════════════════════════════
+   CERTIFICATES
+══════════════════════════════════════ */
+async function loadCert(id) {
+  try {
+    showLoader(true);
+    const a = await apiJSON('/api/applications/' + id);
+    renderCert(a);
+    nav('cert');
+  } catch (err) { toast(err.message, true); }
+  finally { showLoader(false); }
+}
+
+async function loadRejCert(id) {
+  try {
+    showLoader(true);
+    const a = await apiJSON('/api/applications/' + id);
+    renderRejCert(a);
+    nav('cert');
+  } catch (err) { toast(err.message, true); }
+  finally { showLoader(false); }
+}
+
+function fmtDate(d) {
+  if (!d) return new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  return new Date(d).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+}
+
+function renderCert(a) {
+  const name    = a.full_name || (a.first_name + ' ' + (a.last_name || ''));
+  const issued  = fmtDate(a.decided_at);
+  const photoEl = a.photo_data
+    ? `<img src="${a.photo_data}" alt="${name}">`
+    : `<div class="certphotoph"><span>🧑</span>No photo</div>`;
+  const pptEl = a.passport_data && a.passport_data.startsWith('data:image')
+    ? `<div style="margin-bottom:18px"><div style="font-size:8px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:7px;text-transform:uppercase">Passport Document</div><img class="certpptimg" src="${a.passport_data}" alt="Passport"></div>` : '';
+
+  document.getElementById('cert-doc').innerHTML = `
+    <div class="certbanner">
+      <span class="certcrown">👑</span>
+      <div class="certauth">United Kingdom · His Majesty's Government · Home Office</div>
+      <div class="certtitle">Official Visa Approval Certificate</div>
+      <div class="certsub">Issued under the authority of the UK Immigration Act</div>
+    </div>
+    <div class="certdeco"><div class="certdiamond"></div></div>
+    <div class="certbody">
+      <div class="certphotorow">
+        <div class="certphoto">${photoEl}</div>
+        <div class="certstmt">
+          <p>This document certifies that the visa application submitted by</p>
+          <span class="certaname">${name}</span>
+          <p>has been duly reviewed and formally</p>
+          <span class="certappbadge">✓ &nbsp;Approved</span>
+          <p style="margin-top:10px;font-size:13px;font-style:normal;color:var(--muted)">Issued on <strong style="color:var(--ink)">${issued}</strong></p>
+        </div>
+      </div>
+      <div class="certinfogrid">
+        <div class="certfield"><label>Full Legal Name</label><span>${name}</span></div>
+        <div class="certfield"><label>Date of Birth</label><span>${a.dob || 'N/A'}</span></div>
+        <div class="certfield"><label>Nationality</label><span>${a.nationality || 'N/A'}</span></div>
+        <div class="certfield"><label>Gender</label><span>${a.gender || 'N/A'}</span></div>
+        <div class="certfield"><label>Passport Number</label><span>${a.passport_no || 'N/A'}</span></div>
+        <div class="certfield"><label>Passport Expiry</label><span>${a.passport_expiry || 'N/A'}</span></div>
+        <div class="certfield"><label>Country of Issue</label><span>${a.passport_issue || 'N/A'}</span></div>
+        <div class="certfield"><label>Visa Type</label><span>${a.visa_type || 'N/A'}</span></div>
+        <div class="certfield"><label>Arrival Date</label><span>${a.arrival_date || 'N/A'}</span></div>
+        <div class="certfield"><label>Departure Date</label><span>${a.departure_date || 'N/A'}</span></div>
+        ${a.port_of_entry ? `<div class="certfield"><label>Port of Entry</label><span>${a.port_of_entry}</span></div>` : ''}
+        <div class="certfield"><label>Approval Date</label><span>${issued}</span></div>
+      </div>
+      ${pptEl}
+      <div class="certfrow">
+        <div class="certstamp"><span style="font-size:18px">✦</span><span class="certstampw">Approved</span></div>
+        <div class="certrefarea"><div class="certqr">UK<br>AUTH</div><div class="certrefnum">${a.id}</div></div>
+      </div>
+    </div>
+    <div class="certbar">
+      <p>Issued: <strong>${issued}</strong> — UK Visa Portal</p>
+      <p>Ref: <strong style="font-family:monospace">${a.id}</strong></p>
+    </div>`;
+}
+
+function renderRejCert(a) {
+  const name   = a.full_name || (a.first_name + ' ' + (a.last_name || ''));
+  const issued = fmtDate(a.decided_at);
+  const photoEl = a.photo_data
+    ? `<img src="${a.photo_data}" alt="${name}" style="width:86px;height:108px;object-fit:cover;border-radius:3px;border:3px solid var(--red);display:block">`
+    : `<div class="certphotoph" style="border-color:var(--red)"><span>🧑</span>No photo</div>`;
+
+  document.getElementById('cert-doc').innerHTML = `
+    <div class="certbanner" style="background:linear-gradient(140deg,#5A1010,var(--red))">
+      <span class="certcrown">📋</span>
+      <div class="certauth">United Kingdom · His Majesty's Government · Home Office</div>
+      <div class="certtitle">Visa Application — Decision Letter</div>
+    </div>
+    <div class="certdeco"><div class="certdiamond" style="background:var(--red)"></div></div>
+    <div class="certbody">
+      <div class="certphotorow">
+        <div class="certphoto">${photoEl}</div>
+        <div class="certstmt">
+          <p>This letter is to inform</p>
+          <span class="certaname">${name}</span>
+          <p>that their UK visa application has been</p>
+          <span class="certrejbadge">✕ &nbsp;Not Approved</span>
+          <p style="margin-top:10px;font-size:13px;font-style:normal;color:var(--muted)">Decision issued on <strong style="color:var(--ink)">${issued}</strong></p>
+        </div>
+      </div>
+      <div class="certinfogrid">
+        <div class="certfield"><label>Full Legal Name</label><span>${name}</span></div>
+        <div class="certfield"><label>Passport Number</label><span>${a.passport_no || 'N/A'}</span></div>
+        <div class="certfield"><label>Nationality</label><span>${a.nationality || 'N/A'}</span></div>
+        <div class="certfield"><label>Visa Type Applied</label><span>${a.visa_type || 'N/A'}</span></div>
+        <div class="certfield"><label>Application Reference</label><span style="font-family:monospace">${a.id}</span></div>
+        <div class="certfield"><label>Decision Date</label><span>${issued}</span></div>
+      </div>
+      <div class="notr" style="margin-bottom:18px">
+        <div class="noti">📌</div>
+        <div><strong>Decision Reason:</strong><br>Your application did not meet the required criteria under the UK Immigration Rules at the time of assessment. You may submit a new application after 30 days. For further information, please contact UKVI.</div>
+      </div>
+      <div class="certfrow">
+        <div class="certrejstamp"><span style="font-size:18px;color:var(--red)">✕</span><span class="certrejstampw">Not Approved</span></div>
+        <div class="certrefarea"><div class="certqr" style="background:var(--red)">UK<br>AUTH</div><div class="certrefnum">${a.id}</div></div>
+      </div>
+    </div>
+    <div class="certbar">
+      <p>Issued: <strong>${issued}</strong> — UK Visa Portal</p>
+      <p>Ref: <strong style="font-family:monospace">${a.id}</strong></p>
+    </div>`;
+}
+
+/* ══════════════════════════════════════
+   IMAGE VIEWER
+══════════════════════════════════════ */
+// Store current app list for quick access
+let _appList = [];
+function openImg(id, field) {
+  // Try to get from DOM (admin card has image already in src)
+  const thumbs = document.querySelectorAll('.apth');
+  for (const t of thumbs) {
+    if (t.onclick?.toString().includes(id) && t.onclick?.toString().includes(field)) {
+      document.getElementById('imgviewimg').src = t.src;
+      document.getElementById('imgview').classList.add('on');
+      return;
+    }
+  }
+  // Fallback: fetch from API
+  apiJSON('/api/applications/' + id).then(a => {
+    document.getElementById('imgviewimg').src = a[field] || '';
+    document.getElementById('imgview').classList.add('on');
+  });
+}
+function closeImg() { document.getElementById('imgview').classList.remove('on'); }
+
+/* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+  pendingDec = null;
+}
+
+/* ══════════════════════════════════════
+   LOADER & TOAST
+══════════════════════════════════════ */
+function showLoader(on) { document.getElementById('pageloader').classList.toggle('on', on); }
+
+let toastTimer;
+function toast(msg, isErr = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', isErr);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 3400);
+}
+</script>
+</body>
+</html>
